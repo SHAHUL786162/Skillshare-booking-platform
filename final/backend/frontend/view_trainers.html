@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>View Trainers | SkillShare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background: linear-gradient(to right, #f0f9ff, #dbeafe);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background-color: #1e293b;
+      color: white;
+      padding: 2rem 1rem;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    .sidebar .brand {
+      display: flex;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .sidebar .brand img {
+      width: 52px;
+      height: 56px;
+      margin-right: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .sidebar .brand span {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+      font-size: 1.05rem;
+    }
+
+    .sidebar a:hover {
+      color: #ffffff;
+    }
+
+    /* Main Content */
+    .main-content {
+      margin-left: 220px;
+      padding: 2rem;
+      width: calc(100% - 220px);
+    }
+
+    h2 {
+      text-align: center;
+      color: #1e293b;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+    }
+
+    #search-bar {
+      max-width: 400px;
+      display: block;
+      margin: 0 auto 2rem auto;
+      padding: 0.65rem 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    #trainer-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      padding: 0 1rem;
+    }
+
+    .trainer-card {
+      background: linear-gradient(to right, #ffffff, #f0f9ff);
+      padding: 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .trainer-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .trainer-card h3 {
+      margin: 0;
+      color: #2563eb;
+      font-size: 1.25rem;
+    }
+
+    .trainer-card p {
+      margin: 0.4rem 0;
+      color: #334155;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .trainer-card ul {
+      margin: 0.4rem 0 0.6rem 1rem;
+      padding-left: 1rem;
+    }
+
+    .trainer-card ul li {
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    .book-btn {
+      margin-top: 0.75rem;
+      align-self: flex-start;
+      background-color: #3b82f6;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .book-btn:hover {
+      background-color: #2563eb;
+      transform: scale(1.03);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .sidebar .brand {
+        margin-bottom: 0;
+      }
+
+      .sidebar a {
+        margin-bottom: 0.6rem;
+        margin-left: 1rem;
+        font-size: 0.95rem;
+      }
+
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      #trainer-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="brand">
+      <img src="assets/logo.png" alt="SkillShare Logo" />
+      <span>SkillShare</span>
+    </div>
+
+    <br><a href="dashboard.html">Go To Dashboard</a><br>
+    <a href="view_trainers.html">View Trainers</a><br>
+    <a href="booking.html">Book a Trainer</a><br>
+    <a href="booking_history.html">Booking History</a><br>
+    <a href="reviews.html">Leave a Review</a><br>
+    <a href="attend_class.html">Attend Classes</a><br>
+    <a href="dashboard.html">Back</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h2>Available Trainers</h2>
+    <input type="text" id="search-bar" placeholder="Search trainers by name or bio..." />
+
+    <div id="trainer-list">
+      <!-- Trainer cards will be injected here -->
+    </div>
+  </div>
+
+  <script>
+    const token = localStorage.getItem("token");
+    let trainersCache = [];
+
+    function renderTrainers(trainers) {
+      const list = document.getElementById("trainer-list");
+      list.innerHTML = "";
+
+      if (trainers.length === 0) {
+        list.innerHTML = "<p style='text-align:center;color:#64748b;'>No trainers found.</p>";
+        return;
+      }
+
+      trainers.forEach(t => {
+        const card = document.createElement("div");
+        card.className = "trainer-card";
+
+        let skillsHTML = "";
+        if (Array.isArray(t.skills) && t.skills.length > 0) {
+          skillsHTML = "<ul><strong>Skills:</strong>";
+          t.skills.forEach(s => {
+            if (typeof s === "string") {
+              skillsHTML += `<li>${s}</li>`;
+            } else if (s.skill && s.level) {
+              skillsHTML += `<li>${s.skill} (${s.level})</li>`;
+            }
+          });
+          skillsHTML += "</ul>";
+        }
+
+        card.innerHTML = `
+          <h3>${t.name}</h3>
+          <p><strong>Email:</strong> ${t.email}</p>
+          <p><strong>Bio:</strong> ${t.bio}</p>
+          <p><strong>Experience:</strong> ${t.experience} years</p>
+          ${skillsHTML}
+          <button class="book-btn" onclick="location.href='/booking.html?trainer=${encodeURIComponent(t.name)}'">Book Trainer</button>
+        `;
+
+        list.appendChild(card);
+      });
+    }
+
+    fetch("/api/user/trainers", {
+      headers: {
+        "Authorization": `Bearer ${token}`
+      }
+    })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error("Unauthorized or server error");
+        }
+        return response.json();
+      })
+      .then(trainers => {
+        trainersCache = trainers;
+        renderTrainers(trainers);
+      })
+      .catch(err => {
+        console.error("Error fetching trainers:", err);
+        document.getElementById("trainer-list").innerHTML =
+          "<p style='text-align:center;color:red;'>Failed to load trainers. Please login.</p>";
+      });
+
+    document.getElementById("search-bar").addEventListener("input", function () {
+      const keyword = this.value.toLowerCase();
+      const filtered = trainersCache.filter(t =>
+        t.name.toLowerCase().includes(keyword) ||
+        (t.bio || "").toLowerCase().includes(keyword)
+      );
+      renderTrainers(filtered);
+    });
+  </script>
+</body>
+</html>

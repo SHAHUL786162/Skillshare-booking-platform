@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>User Dashboard | SkillShare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f3f4f6;
+    }
+
+    .hero {
+      background-color: #1e293b;
+      color: white;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .logo-container {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-container img {
+      height: 60px;
+    }
+
+    .logo-container span {
+      font-family: Garamond, serif;
+      font-size: 2rem;
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #dbeafe;
+      font-style: italic;
+    }
+
+    .dashboard-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .dashboard-row {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .dashboard-link {
+      background-color: #1e293b;
+      border-radius: 16px;
+      text-align: center;
+      padding: 2rem 1.2rem;
+      text-decoration: none;
+      color: white;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      width: 240px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .dashboard-link:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .dashboard-link img {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 1rem;
+    }
+
+    .dashboard-link span {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .become-trainer {
+      max-width: 700px;
+      margin: 4rem auto 2rem;
+      background-color: #1e293b;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      border-radius: 20px;
+    }
+
+    .become-trainer img {
+      width: 120px;
+      margin-bottom: 1rem;
+    }
+
+    .become-trainer p {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .become-trainer a {
+      color: #3b82f6;
+      text-decoration: none;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .hero p {
+        font-size: 0.95rem;
+      }
+
+      .dashboard-link img {
+        width: 60px;
+        height: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="logo-container">
+      <img src="assets/logo.png" alt="SkillShare Logo" />
+      <span>SkillShare</span>
+    </div>
+    <h1>Welcome, Learner!</h1>
+    <p>“Skill is the unified force of experience, intellect and passion.”</p>
+  </div>
+
+  <!-- Dashboard Options -->
+  <div class="dashboard-wrapper">
+
+    <!-- Top Row (2 Cards) -->
+    <div class="dashboard-row">
+      <a href="view_trainers.html" class="dashboard-link">
+        <img src="assets/icon-trainers.png" alt="View Trainers" />
+        <span>View Trainers</span>
+      </a>
+      <a href="booking.html" class="dashboard-link">
+        <img src="assets/icon-booking.png" alt="Book Trainer" />
+        <span>Book a Trainer</span>
+      </a>
+    </div>
+
+    <!-- Next Row (3 Cards) -->
+    <div class="dashboard-row">
+      <a href="booking_history.html" class="dashboard-link">
+        <img src="assets/icon-history.png" alt="Booking History" />
+        <span>Booking History</span>
+      </a>
+      <a href="reviews.html" class="dashboard-link">
+        <img src="assets/icon-review.png" alt="Leave a Review" />
+        <span>Leave a Review</span>
+      </a>
+      <a href="attend_class.html" class="dashboard-link">
+        <img src="assets/icon-class.png" alt="Attend Class" />
+        <span>Attend Class</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Become a Trainer -->
+  <div class="become-trainer">
+    <img src="assets/teach-call.jpg" alt="Teach on SkillShare" />
+    <p>Ready to inspire others and share your skills?</p>
+    <p><a href="trainer_dashboard.html">Become a Trainer</a></p>
+  </div>
+<!-- Add this just before the closing </body> -->
+<div style="text-align: center; margin-bottom: 2rem;">
+  <a href="login.html" style="
+    background-color: #1e293b;
+    color: white;
+    text-decoration: none;
+    padding: 0.8rem 1.6rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+  " onmouseover="this.style.backgroundColor='#334155'" onmouseout="this.style.backgroundColor='#1e293b'">
+    ⬅ Back
+  </a>
+</div>
+
+</body>
+</html>

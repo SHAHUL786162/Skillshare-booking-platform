@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Schedule | SkillShare</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 2rem;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to right, #fefce8, #ecfccb);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: #1e293b;
+      margin-bottom: 1.5rem;
+    }
+
+    #schedule-container {
+      width: 100%;
+      max-width: 900px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+      padding: 1.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+      background-color: #f3f4f6;
+      color: #374151;
+    }
+
+    td {
+      color: #4b5563;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 1rem;
+      color: #6b7280;
+      font-style: italic;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 1rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h2>My Upcoming Schedule</h2>
+  <div id="schedule-container">
+    <!-- Schedule will be inserted here -->
+  </div>
+
+  <script>
+    const userId = "66b3a1fe7f8b8c0fbd123456"; // ✅ Replace with actual logged-in user ID
+
+    fetch(`/api/user/schedule/${userId}`)
+      .then(res => res.json())
+      .then(schedule => {
+        const container = document.getElementById("schedule-container");
+
+        if (!schedule || schedule.length === 0) {
+          container.innerHTML = `<div class="empty">You have no upcoming sessions scheduled.</div>`;
+          return;
+        }
+
+        const table = document.createElement("table");
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th>Trainer</th>
+              <th>Date</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${schedule.map(s => `
+              <tr>
+                <td>${s.trainer_name}</td>
+                <td>${s.date}</td>
+                <td>${s.time}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        `;
+
+        container.innerHTML = ""; // clear any placeholder
+       

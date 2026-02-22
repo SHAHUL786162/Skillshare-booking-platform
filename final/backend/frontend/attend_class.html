@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Attend Class | SkillShare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background: linear-gradient(to right, #f0fdf4, #dcfce7);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background-color: #1e293b;
+      color: white;
+      padding: 2rem 1rem;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    .sidebar .brand {
+      display: flex;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .sidebar .brand img {
+      width: 52px;
+      height: 56px;
+      margin-right: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .sidebar .brand span {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+      font-size: 1.05rem;
+    }
+
+    .sidebar a:hover {
+      color: #ffffff;
+    }
+
+    /* Main content */
+    .main-content {
+      margin-left: 220px;
+      padding: 2rem;
+      width: calc(100% - 220px);
+    }
+
+    h2 {
+      text-align: center;
+      color: #065f46;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    #links-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card p {
+      margin: 0.5rem 0;
+      font-size: 0.95rem;
+      color: #334155;
+    }
+
+    .join-btn {
+      display: inline-block;
+      margin-top: 1rem;
+      background-color: #10b981;
+      color: white;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+
+    .join-btn:hover {
+      background-color: #059669;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .sidebar .brand {
+        margin-bottom: 0;
+      }
+
+      .sidebar a {
+        margin-bottom: 0.6rem;
+        margin-left: 1rem;
+        font-size: 0.95rem;
+      }
+
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 1rem;
+      }
+
+      #links-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="brand">
+      <img src="assets/logo.png" alt="SkillShare Logo" />
+      <span>SkillShare</span>
+    </div>
+    <br><a href="dashboard.html">Go To Dashboard</a><br>
+    <a href="view_trainers.html">View Trainers</a><br>
+    <a href="booking.html">Book a Trainer</a><br>
+    <a href="booking_history.html">Booking History</a><br>
+    <a href="reviews.html">Leave a Review</a><br>
+    <a href="attend_class.html">Attend Classes</a><br>
+    <a href="dashboard.html">Back</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h2>Upcoming Classes</h2>
+    <div id="links-container">
+      <!-- Class cards will be populated here -->
+    </div>
+  </div>
+
+  <script>
+    const token = localStorage.getItem("token");
+
+    function loadMeetingLinks() {
+      fetch("/api/user/meeting_links", {
+        headers: {
+          "Authorization": "Bearer " + token
+        }
+      })
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById("links-container");
+        if (!data || data.length === 0) {
+          container.innerHTML = "<p style='color: #64748b; text-align: center;'>No classes found.</p>";
+          return;
+        }
+
+        data.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <p><strong>Trainer:</strong> ${item.trainer_name}</p>
+            <p><strong>Bio:</strong> ${item.trainer_bio || "N/A"}</p>
+            <p><strong>Date:</strong> ${item.date}</p>
+            <p><strong>Time:</strong> ${item.time}</p>
+            <a class="join-btn" target="_blank" href="${item.link}">Join Class</a>
+          `;
+          container.appendChild(card);
+        });
+      })
+      .catch(err => {
+        console.error("Error fetching meeting links:", err);
+        document.getElementById("links-container").innerHTML = "<p style='color:red; text-align:center;'>Failed to load classes.</p>";
+      });
+    }
+
+    window.onload = loadMeetingLinks;
+  </script>
+</body>
+</html>

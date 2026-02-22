@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Booking History | SkillShare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to right, #f0f9ff, #dbeafe);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background-color: #1e293b;
+      color: white;
+      padding: 2rem 1rem;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    .sidebar .brand {
+      display: flex;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .sidebar .brand img {
+      width: 52px;
+      height: 56px;
+      margin-right: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .sidebar .brand span {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+      font-size: 1.05rem;
+    }
+
+    .sidebar a:hover {
+      color: #ffffff;
+    }
+
+    /* Main content */
+    .main-content {
+      margin-left: 220px;
+      padding: 2.5rem;
+      width: calc(100% - 220px);
+    }
+
+    h2 {
+      text-align: center;
+      color: #1e3a8a;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .history-table-container {
+      overflow-x: auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    td {
+      color: #334155;
+    }
+
+    .empty {
+      text-align: center;
+      color: #64748b;
+      font-size: 1rem;
+      padding: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .sidebar .brand {
+        margin-bottom: 0;
+      }
+
+      .sidebar a {
+        margin-bottom: 0.6rem;
+        margin-left: 1rem;
+        font-size: 0.95rem;
+      }
+
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="brand">
+      <img src="assets/logo.png" alt="SkillShare Logo" />
+      <span>SkillShare</span>
+    </div>
+    <br><a href="dashboard.html">Go To Dashboard</a><br>
+    <a href="view_trainers.html">View Trainers</a><br>
+    <a href="booking.html">Book a Trainer</a><br>
+    <a href="booking_history.html">Booking History</a><br>
+    <a href="reviews.html">Leave a Review</a><br>
+    <a href="attend_class.html">Attend Classes</a><br>
+    <a href="dashboard.html">Back</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h2>Past Bookings</h2>
+    <div id="history-table" class="history-table-container">
+      <!-- Booking table will load here -->
+    </div>
+  </div>
+
+  <script>
+    const token = localStorage.getItem("token");
+
+    fetch("/api/user/my_bookings", {
+      headers: { "Authorization": "Bearer " + token }
+    })
+    .then(res => res.json())
+    .then(bookings => {
+      const container = document.getElementById("history-table");
+
+      if (!bookings || bookings.length === 0) {
+        container.innerHTML = `<div class="empty">You have no bookings yet.</div>`;
+        return;
+      }
+
+      const table = document.createElement("table");
+      table.innerHTML = `
+        <thead>
+          <tr>
+            <th>Trainer</th>
+            <th>Date</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${bookings.map(b => `
+            <tr>
+              <td>${b.trainer_name}</td>
+              <td>${b.date}</td>
+              <td>${b.time}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      `;
+
+      container.innerHTML = "";
+      container.appendChild(table);
+    })
+    .catch(err => {
+      console.error("Error loading booking history:", err);
+      document.getElementById("history-table").innerHTML =
+        `<div class="empty">Failed to load booking history.</div>`;
+    });
+  </script>
+</body>
+</html>

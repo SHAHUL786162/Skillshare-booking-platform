@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Manage Users | SkillShare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      background-color: #f3f4f6;
+    }
+    .sidebar {
+      width: 240px;
+      background-color: #1e293b;
+      color: white;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 2rem;
+    }
+    .logo-container img {
+      width: 52px;
+      height: 56px;
+    }
+    .logo-container span {
+      font-size: 1.6rem;
+      font-weight: 600;
+      font-family: Garamond, serif;
+    }
+    .sidebar nav a {
+      display: block;
+      margin: 1rem 0;
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+    .sidebar nav a:hover {
+      color: white;
+    }
+    .main-content {
+      flex: 1;
+      padding: 2rem;
+    }
+    h2 {
+      margin-bottom: 1rem;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      max-width: 1100px;
+      margin-inline: auto;
+    }
+    .search-box {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .search-box input {
+      padding: 0.5rem;
+      width: 300px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .add-user-btn {
+      background-color: #1e293b;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .add-user-btn:hover {
+      background-color: #334155;
+    }
+    .user-card {
+      background-color: white;
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .user-card:hover {
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    }
+    .user-card strong {
+      font-size: 1.1rem;
+      color: #111827;
+    }
+    .user-card small {
+      color: #6b7280;
+    }
+    .btn-danger {
+      background-color: #ef4444;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-danger:hover {
+      background-color: #dc2626;
+    }
+    .btn-primary {
+      background-color: #3b82f6;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-right: 0.5rem;
+    }
+    .btn-primary:hover {
+      background-color: #2563eb;
+    }
+    .popup {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    .popup-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 420px;
+    }
+    .popup-content h3 {
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .popup-content input {
+      width: 100%;
+      margin-bottom: 1rem;
+      padding: 0.6rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .popup-content button {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.6rem;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo-container">
+      <img src="assets/logo.png" alt="Logo" />
+      <span>SkillShare</span>
+    </div>
+    <nav>
+      <a href="admin_panel.html">Home</a>
+      <a href="admin_panel.html">Dashboard</a>
+      <a href="manage_users.html">Manage Users</a>
+      <a href="manage_trainers.html">Manage Trainers</a>
+      <a href="manage_reviews.html">Manage Reviews</a>
+      <a href="manage_bookings.html">Manage Bookings</a>
+      <a href="javascript:history.back()">Back</a>
+    </nav>
+  </div>
+
+  <div class="main-content">
+    <div class="header">
+      <h2>Manage Users</h2>
+      <button class="add-user-btn" onclick="openAddUser()">➕ Add User</button>
+    </div>
+
+    <div class="search-box">
+      <input id="userSearch" type="text" placeholder="Search users..." />
+    </div>
+
+    <div id="user-list"></div>
+  </div>
+
+  <!-- Add User Popup -->
+  <div class="popup" id="addUserPopup">
+    <div class="popup-content">
+      <h3>Add User</h3>
+      <input id="addUserName" placeholder="Name" />
+      <input id="addUserEmail" placeholder="Email" />
+      <input id="addUserPassword" type="password" placeholder="Password" />
+      <button class="btn-primary" onclick="submitAddUser()">Add</button>
+      <button class="btn-danger" onclick="closeAddUser()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Edit User Popup -->
+  <div class="popup" id="editUserPopup">
+    <div class="popup-content">
+      <h3>Edit User</h3>
+      <input id="editUserName" placeholder="Name" />
+      <input id="editUserEmail" placeholder="Email" />
+      <button class="btn-primary" onclick="submitEditUser()">Update</button>
+      <button class="btn-danger" onclick="closeEditUser()">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+    let editUserId = null;
+
+    function loadUsers(searchTerm = "") {
+      fetch('/api/admin/users?search=' + encodeURIComponent(searchTerm))
+        .then(res => res.json())
+        .then(users => {
+          const list = document.getElementById("user-list");
+          list.innerHTML = users.length ? "" : "<p>No users found.</p>";
+          users.forEach(user => {
+            const card = document.createElement("div");
+            card.className = "user-card";
+            card.innerHTML = `
+              <div>
+                <strong>${user.name}</strong><br><small>${user.email}</small>
+              </div>
+              <div>
+                <button class="btn-primary" onclick="openEditUser('${user.id}', '${user.name}', '${user.email}')">Edit</button>
+                <button class="btn-danger" onclick="deleteUser('${user.id}')">Delete</button>
+              </div>
+            `;
+            list.appendChild(card);
+          });
+        });
+    }
+
+    function deleteUser(id) {
+      if (confirm("Delete this user?")) {
+        fetch(`/api/admin/users/${id}`, {
+          method: 'DELETE',
+          headers: {
+            "Authorization": "Bearer " + localStorage.getItem("token")
+          }
+        })
+        .then(res => res.json())
+        .then(() => loadUsers());
+      }
+    }
+
+    function openAddUser() {
+      document.getElementById("addUserPopup").style.display = "flex";
+    }
+
+    function closeAddUser() {
+      document.getElementById("addUserPopup").style.display = "none";
+    }
+
+    function submitAddUser() {
+      const name = document.getElementById("addUserName").value.trim();
+      const email = document.getElementById("addUserEmail").value.trim();
+      const password = document.getElementById("addUserPassword").value.trim();
+      if (!name || !email || !password) return;
+
+      fetch("/api/admin/users", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + localStorage.getItem("token")
+        },
+        body: JSON.stringify({ name, email, password })
+      })
+      .then(res => res.json())
+      .then(() => {
+        closeAddUser();
+        loadUsers();
+      });
+    }
+
+    function openEditUser(id, name, email) {
+      editUserId = id;
+      document.getElementById("editUserName").value = name;
+      document.getElementById("editUserEmail").value = email;
+      document.getElementById("editUserPopup").style.display = "flex";
+    }
+
+    function closeEditUser() {
+      document.getElementById("editUserPopup").style.display = "none";
+    }
+
+    function submitEditUser() {
+      const name = document.getElementById("editUserName").value.trim();
+      const email = document.getElementById("editUserEmail").value.trim();
+
+      fetch(`/api/admin/users/${editUserId}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + localStorage.getItem("token")
+        },
+        body: JSON.stringify({ name, email })
+      })
+      .then(res => res.json())
+      .then(() => {
+        closeEditUser();
+        loadUsers();
+      });
+    }
+
+    window.onload = () => loadUsers();
+    document.getElementById("userSearch").addEventListener("input", function () {
+      loadUsers(this.value.trim());
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Panel | SkillShare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+    }
+
+    .hero {
+      background-color: #1e293b;
+      color: white;
+      padding: 3rem 1.5rem;
+      position: relative;
+    }
+
+    .logo-container {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-container img {
+      height: 60px;
+    }
+
+    .logo-container span {
+      font-family: Garamond, serif;
+      font-size: 2rem;
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      text-align: center;
+      font-size: 2.4rem;
+      font-weight: 700;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      max-width: 900px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+
+    .admin-link {
+      text-decoration: none;
+      background-color: #1e293b;
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: white;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .admin-link:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .admin-link img {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 1rem;
+    }
+
+    .admin-link span {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .admin-grid {
+        grid-template-columns: 1fr;
+        padding: 0 1.2rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="hero">
+    <div class="logo-container">
+      <img src="assets/logo.png" alt="SkillShare Logo" />
+      <span>SkillShare</span>
+    </div>
+    <h1>Welcome, Admin</h1>
+  </div>
+
+  <!-- Admin Action Grid -->
+  <div class="admin-grid">
+    <a href="manage_users.html" class="admin-link">
+      <img src="assets/icon-users.png" alt="Manage Users">
+      <span>Manage Users</span>
+    </a>
+
+    <a href="manage_trainers.html" class="admin-link">
+      <img src="assets/icon-trainers-admin.png" alt="Manage Trainers">
+      <span>Manage Trainers</span>
+    </a>
+
+    <a href="manage_reviews.html" class="admin-link">
+      <img src="assets/icon-review.png" alt="Moderate Reviews">
+      <span>Moderate Reviews</span>
+    </a>
+
+    <a href="manage_bookings.html" class="admin-link">
+      <img src="assets/icon-booking.png" alt="Manage Bookings">
+      <span>Manage Bookings</span>
+    </a>
+  </div>
+  <div style="text-align: center; margin-bottom: 2rem;">
+    <a href="login.html" style="
+      background-color: #1e293b;
+      color: white;
+      text-decoration: none;
+      padding: 0.8rem 1.6rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+    " onmouseover="this.style.backgroundColor='#334155'" onmouseout="this.style.backgroundColor='#1e293b'">
+      ⬅ Back
+    </a>
+  </div>
+</body>
+</html>

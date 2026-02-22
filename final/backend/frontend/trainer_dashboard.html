@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Trainer Dashboard | SkillShare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f3f4f6;
+    }
+    .hero {
+      background-color: #1e293b;
+      color: white;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+    .logo-container {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-container img {
+      height: 60px;
+    }
+    .logo-container span {
+      font-family: Garamond, serif;
+      font-size: 2rem;
+      color: #ffffff;
+      font-weight: 500;
+    }
+    .hero h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #dbeafe;
+      font-style: italic;
+    }
+
+    .dashboard-wrapper {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 2rem;
+    }
+
+    .dashboard-row {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .dashboard-link {
+      background-color: #1e293b;
+      border-radius: 16px;
+      text-align: center;
+      padding: 2rem 1.2rem;
+      text-decoration: none;
+      color: white;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      width: 240px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .dashboard-link:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .dashboard-link img {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 1rem;
+    }
+
+    .dashboard-link.disabled {
+      background-color: #cbd5e1;
+      pointer-events: none;
+      cursor: not-allowed;
+      color: #475569;
+    }
+
+    /* Upgraded Trainer Profile Section */
+    .trainer-details {
+      background: #fff;
+      padding: 2rem 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      max-width: 800px;
+      margin: 2rem auto;
+      display: none;
+      color: #1f2937;
+    }
+
+    .profile-card-header h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.3rem;
+      color: #1e40af;
+    }
+
+    .profile-subtext {
+      font-size: 0.95rem;
+      color: #64748b;
+      margin-bottom: 1.5rem;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .profile-item label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #475569;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .profile-item p {
+      font-size: 1.05rem;
+      color: #1f2937;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .profile-item.span-2 {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 600px) {
+      .hero h2 { font-size: 1.5rem; }
+      .dashboard-link { width: 100%; }
+      .dashboard-link img { width: 60px; height: 60px; }
+      .profile-grid { grid-template-columns: 1fr; }
+      .profile-item.span-2 { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="logo-container">
+      <img src="assets/logo.png" alt="SkillShare Logo" />
+      <span>SkillShare</span>
+    </div>
+    <h2>Welcome, Trainer!</h2>
+    <p>“Empower others by sharing your skills.”</p>
+  </div>
+
+  <div class="dashboard-wrapper">
+    <!-- Enhanced Trainer Profile Section -->
+    <div class="trainer-details" id="trainer-details">
+      <div class="profile-card-header">
+        <h3>Your Trainer Profile</h3>
+        <p class="profile-subtext">Information shared with learners when they view your profile.</p>
+      </div>
+      <div class="profile-grid">
+        <div class="profile-item">
+          <label>Name</label>
+          <p id="trainer-name"></p>
+        </div>
+        <div class="profile-item">
+          <label>Email</label>
+          <p id="trainer-email"></p>
+        </div>
+        <div class="profile-item span-2">
+          <label>Bio</label>
+          <p id="trainer-bio"></p>
+        </div>
+        <div class="profile-item span-2">
+          <label>Experience</label>
+          <p id="trainer-experience"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Links -->
+    <div class="dashboard-row">
+      <a href="trainer_profile.html" class="dashboard-link" id="profile-link">
+        <img src="assets/icon-profile.png" alt="Create Profile" />
+        <span>Create Profile</span>
+      </a>
+      <a href="trainer_skills.html" class="dashboard-link" id="skills-link">
+        <img src="assets/icon-skills.png" alt="Update Skills" />
+        <span>Update Skills</span>
+      </a>
+      <a href="trainer_bookings.html" class="dashboard-link" id="bookings-link">
+        <img src="assets/icon-booking.png" alt="View Bookings" />
+        <span>View Bookings</span>
+      </a>
+      <a href="trainer_reviews.html" class="dashboard-link" id="reviews-link">
+        <img src="assets/icon-review.png" alt="View Reviews" />
+        <span>View Reviews</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const token = localStorage.getItem("token");
+
+    fetch("/api/trainer/check_profile", {
+      headers: { Authorization: `Bearer ${token}` }
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (data.has_profile) {
+          document.getElementById("profile-link").classList.add("disabled");
+
+          fetch("/api/trainer/profile", {
+            headers: { Authorization: `Bearer ${token}` }
+          })
+            .then(res => res.json())
+            .then(profile => {
+              document.getElementById("trainer-details").style.display = "block";
+              document.getElementById("trainer-name").textContent = profile.full_name || "";
+              document.getElementById("trainer-email").textContent = profile.email || "";
+              document.getElementById("trainer-bio").textContent = profile.bio || "";
+              document.getElementById("trainer-experience").textContent = profile.experience || "";
+            })
+            .catch(err => {
+              console.error("Error loading profile details:", err);
+            });
+        } else {
+          document.getElementById("skills-link").classList.add("disabled");
+          document.getElementById("bookings-link").classList.add("disabled");
+          document.getElementById("reviews-link").classList.add("disabled");
+        }
+      })
+      .catch(err => {
+        console.error("Error checking trainer profile:", err);
+      });
+  </script>
+  <!-- Add this just before the closing </body> -->
+<div style="text-align: center; margin-bottom: 2rem;">
+  <a href="dashboard.html" style="
+    background-color: #1e293b;
+    color: white;
+    text-decoration: none;
+    padding: 0.8rem 1.6rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+  " onmouseover="this.style.backgroundColor='#334155'" onmouseout="this.style.backgroundColor='#1e293b'">
+    ⬅ Back
+  </a>
+</div>
+
+</body>
+</html>

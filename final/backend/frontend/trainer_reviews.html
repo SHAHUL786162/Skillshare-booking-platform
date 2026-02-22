@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trainer Reviews | SkillShare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to right, #fef9c3, #fef3c7);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background-color: #1e293b;
+      color: white;
+      padding: 2rem 1rem;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    .sidebar .brand {
+      display: flex;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .sidebar .brand img {
+      width: 52px;
+      height: 56px;
+      margin-right: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .sidebar .brand span {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+      font-size: 1.05rem;
+    }
+
+    .sidebar a:hover {
+      color: #ffffff;
+    }
+
+    .main-content {
+      margin-left: 220px;
+      padding: 2rem;
+      width: calc(100% - 220px);
+    }
+
+    .review-heading {
+      font-size: 2rem;
+      color: #1e293b;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .review-card {
+      background: #ffffff;
+      padding: 1.2rem 1.5rem;
+      border-radius: 12px;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .review-card p {
+      margin: 0.4rem 0;
+      color: #334155;
+    }
+
+    .star-rating {
+      color: #facc15;
+      font-size: 1.1rem;
+    }
+
+    .error-msg {
+      text-align: center;
+      color: red;
+      margin-top: 2rem;
+    }
+
+    .no-reviews {
+      text-align: center;
+      color: #64748b;
+      font-size: 1rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 1rem;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .sidebar a {
+        margin-left: 1rem;
+        margin-bottom: 0.6rem;
+        font-size: 0.95rem;
+      }
+
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="brand">
+      <img src="assets/logo.png" alt="SkillShare Logo" />
+      <span>SkillShare</span>
+    </div>
+    <br><a href="dashboard.html">Learner Dashboard</a><br>
+    <a href="trainer_dashboard.html">Trainer Profile</a><br>
+    <a href="trainer_skills.html">Update Skills</a><br>
+    <a href="trainer_bookings.html">View Bookings</a><br>
+    <a href="trainer_reviews.html">View Reviews</a><br>
+    <a href="trainer_dashboard.html">Back</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h1 class="review-heading">Reviews You’ve Received</h1>
+    <div id="reviews-container"></div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const container = document.getElementById("reviews-container");
+      const token = localStorage.getItem("token");
+
+      if (!token) {
+        container.innerHTML = "<p class='error-msg'>You must be logged in to view your reviews.</p>";
+        return;
+      }
+
+      fetch("/api/trainer/reviews", {
+        method: "GET",
+        headers: {
+          "Authorization": "Bearer " + token,
+        }
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.error) {
+          container.innerHTML = `<p class="error-msg">${data.error}</p>`;
+        } else if (data.length === 0) {
+          container.innerHTML = "<p class='no-reviews'>No reviews found.</p>";
+        } else {
+          data.forEach(review => {
+            const card = document.createElement("div");
+            card.className = "review-card";
+            card.innerHTML = `
+              <p><strong>Learner:</strong> ${review.learner_name}</p>
+              <p><strong>Rating:</strong> <span class="star-rating">${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</span></p>
+              <p><strong>Comment:</strong> ${review.comment}</p>
+            `;
+            container.appendChild(card);
+          });
+        }
+      })
+      .catch(err => {
+        container.innerHTML = `<p class="error-msg">Failed to load reviews</p>`;
+        console.error(err);
+      });
+    });
+  </script>
+</body>
+</html>

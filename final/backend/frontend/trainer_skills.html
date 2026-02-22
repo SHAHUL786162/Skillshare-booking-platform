@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Manage Trainer Skills | SkillShare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/a2d9a66f8b.js" crossorigin="anonymous"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to right, #fefce8, #fef9c3);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background-color: #1e293b;
+      color: white;
+      padding: 2rem 1rem;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    .sidebar .brand {
+      display: flex;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .sidebar .brand img {
+      width: 52px;
+      height: 56px;
+      margin-right: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .sidebar .brand span {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+      font-size: 1.05rem;
+    }
+
+    .sidebar a:hover {
+      color: #ffffff;
+    }
+
+    /* Main Content */
+    .main-content {
+      margin-left: 220px;
+      padding: 2rem;
+      width: calc(100% - 220px);
+    }
+
+    h2, h3 {
+      text-align: center;
+      color: #1e293b;
+    }
+
+    .skills-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .skill-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .form-group input, .form-group select {
+      padding: 0.75rem;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+    }
+
+    .btn-add-skill {
+      background-color: #3b82f6;
+      color: white;
+      font-weight: 600;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .btn-add-skill:hover {
+      transform: translateY(-2px);
+      background-color: #2563eb;
+    }
+
+    .skill-list {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 1rem;
+    }
+
+    .skill-list li {
+      margin-bottom: 0.6rem;
+      font-size: 1rem;
+      color: #475569;
+    }
+
+    .skill-list i {
+      color: #f59e0b;
+      margin-right: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .sidebar a {
+        margin-left: 1rem;
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+      }
+
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="brand">
+      <img src="assets/logo.png" alt="SkillShare Logo" />
+      <span>SkillShare</span>
+    </div>
+    <br><a href="dashboard.html">Learner Dashboard</a><br>
+    <a href="trainer_dashboard.html">Trainer Profile</a><br>
+    <a href="trainer_skills.html">Update Skills</a><br>
+    <a href="trainer_bookings.html">View Bookings</a><br>
+    <a href="trainer_reviews.html">View Reviews</a><br>
+    <a href="trainer_dashboard.html">Back</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="skills-container">
+      <h2><i class="fas fa-tools"></i> Manage Your Skills</h2>
+
+      <form id="skill-form" class="skill-form">
+        <div class="form-group">
+          <label for="skill">Skill Name</label>
+          <input type="text" name="skill" id="skill" placeholder="e.g., Python, Yoga, Guitar" required />
+        </div>
+        <div class="form-group">
+          <label for="level">Skill Level</label>
+          <select name="level" id="level" required>
+            <option value="">Choose Level</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Expert">Expert</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-add-skill"><i class="fas fa-plus-circle"></i> Add Skill</button>
+      </form>
+
+      <h3><i class="fas fa-list"></i> My Skills</h3>
+      <ul id="skill-list" class="skill-list"></ul>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script>
+    const token = localStorage.getItem("token");
+
+    document.getElementById("skill-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const skill = e.target.skill.value.trim();
+      const level = e.target.level.value;
+
+      const res = await fetch("/api/trainer/skills", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({ skill, level })
+      });
+
+      const data = await res.json();
+      alert(data.message || data.error);
+      e.target.reset();
+      loadSkills();
+    });
+
+    async function loadSkills() {
+      const res = await fetch("/api/trainer/skills", {
+        headers: { "Authorization": "Bearer " + token }
+      });
+
+      const data = await res.json();
+      const list = document.getElementById("skill-list");
+      list.innerHTML = "";
+
+      if (data.skills) {
+        data.skills.forEach(s => {
+          const li = document.createElement("li");
+          li.innerHTML = `<i class="fas fa-star"></i> <strong>${s.skill}</strong> <span>(${s.level})</span>`;
+          list.appendChild(li);
+        });
+      }
+    }
+
+    loadSkills();
+  </script>
+</body>
+</html>

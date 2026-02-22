@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trainer Bookings | SkillShare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to right, #e0f2fe, #f0f9ff);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background-color: #1e293b;
+      color: white;
+      padding: 2rem 1rem;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    .sidebar .brand {
+      display: flex;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .sidebar .brand img {
+      width: 52px;
+      height: 56px;
+      margin-right: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .sidebar .brand span {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+      font-size: 1.05rem;
+    }
+
+    .sidebar a:hover {
+      color: #ffffff;
+    }
+
+    .main-content {
+      margin-left: 220px;
+      padding: 2rem;
+      width: calc(100% - 220px);
+    }
+
+    .bookings-heading {
+      text-align: center;
+      color: #1e293b;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+    }
+
+    .search-input {
+      display: block;
+      margin: 0 auto 1.5rem auto;
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+      max-width: 400px;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    .bookings-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      border-radius: 10px;
+    }
+
+    .bookings-table th, .bookings-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .bookings-table th {
+      background-color: #f8fafc;
+      color: #334155;
+    }
+
+    .btn {
+      padding: 0.5rem 0.9rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn-action {
+      background-color: #3b82f6;
+      color: white;
+    }
+
+    .btn-action:hover {
+      background-color: #2563eb;
+    }
+
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.4);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .popup-content {
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      width: 90%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .popup-content input {
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+    }
+
+    .btn-send {
+      background-color: #10b981;
+      color: white;
+    }
+
+    .btn-cancel {
+      background-color: #ef4444;
+      color: white;
+    }
+
+    .btn-send:hover {
+      background-color: #059669;
+    }
+
+    .btn-cancel:hover {
+      background-color: #dc2626;
+    }
+
+    .empty {
+      text-align: center;
+      color: #64748b;
+      font-size: 1rem;
+      margin-top: 2rem;
+    }
+
+    .popup-message {
+      text-align: center;
+      font-size: 0.95rem;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        padding: 1rem;
+      }
+
+      .sidebar a {
+        margin-left: 1rem;
+        margin-bottom: 0.6rem;
+        font-size: 0.95rem;
+      }
+
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="brand">
+      <img src="assets/logo.png" alt="SkillShare Logo" />
+      <span>SkillShare</span>
+    </div>
+    <br><a href="dashboard.html">Learner Dashboard</a><br>
+    <a href="trainer_dashboard.html">Trainer Profile</a><br>
+    <a href="trainer_skills.html">Update Skills</a><br>
+    <a href="trainer_bookings.html">View Bookings</a><br>
+    <a href="trainer_reviews.html">View Reviews</a><br>
+    <a href="trainer_dashboard.html">Back</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h2 class="bookings-heading">Upcoming Bookings</h2>
+    <input type="text" id="search-bar" class="search-input" placeholder="Search by learner name or email...">
+    <div id="bookings-table" class="table-wrapper"></div>
+  </div>
+
+  <!-- Popup -->
+  <div id="popup" class="popup-overlay">
+    <div class="popup-content">
+      <h3>Send Google Meet Link</h3>
+      <input type="text" id="meeting-link" placeholder="Enter Google Meet link" />
+      <input type="date" id="meeting-date" />
+      <input type="time" id="meeting-time" />
+      <button class="btn btn-send" id="send-link-btn">Send Link</button>
+      <button class="btn btn-cancel" onclick="closePopup()">Cancel</button>
+      <div class="popup-message" id="popup-message"></div>
+    </div>
+  </div>
+
+  <script>
+    const token = localStorage.getItem("token");
+    let bookingsCache = [];
+    let selectedUserId = null;
+
+    function renderBookings(bookings) {
+      const container = document.getElementById("bookings-table");
+      if (!Array.isArray(bookings) || bookings.length === 0) {
+        container.innerHTML = "<p class='empty'>No bookings found.</p>";
+        return;
+      }
+
+      let tableHTML = `<table class="bookings-table">
+        <tr>
+          <th>Learner Name</th>
+          <th>Email</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Action</th>
+        </tr>`;
+
+      bookings.forEach(b => {
+        tableHTML += `
+          <tr>
+            <td>${b.name}</td>
+            <td>${b.email}</td>
+            <td>${b.date}</td>
+            <td>${b.time}</td>
+            <td>
+              <button class="btn btn-action" onclick="openPopup('${b.user_id}')">Send Link</button>
+            </td>
+          </tr>`;
+      });
+
+      tableHTML += `</table>`;
+      container.innerHTML = tableHTML;
+    }
+
+    function loadBookings() {
+      fetch("/api/trainer/bookings", {
+        headers: { "Authorization": "Bearer " + token }
+      })
+      .then(res => res.json())
+      .then(data => {
+        const today = new Date().toISOString().split("T")[0];
+        bookingsCache = data.filter(b => b.date >= today);
+        renderBookings(bookingsCache);
+      })
+      .catch(err => {
+        console.error("Error fetching bookings:", err);
+        document.getElementById("bookings-table").innerHTML = "<p class='empty'>Failed to load bookings.</p>";
+      });
+    }
+
+    document.getElementById("search-bar").addEventListener("input", function () {
+      const keyword = this.value.toLowerCase();
+      const filtered = bookingsCache.filter(b =>
+        (b.name || "").toLowerCase().includes(keyword) ||
+        (b.email || "").toLowerCase().includes(keyword)
+      );
+      renderBookings(filtered);
+    });
+
+    function openPopup(userId) {
+      selectedUserId = userId;
+      document.getElementById("popup").style.display = "flex";
+      document.getElementById("popup-message").textContent = "";
+    }
+
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+      selectedUserId = null;
+    }
+
+    document.getElementById("send-link-btn").addEventListener("click", function () {
+      const link = document.getElementById("meeting-link").value;
+      const date = document.getElementById("meeting-date").value;
+      const time = document.getElementById("meeting-time").value;
+      const messageDiv = document.getElementById("popup-message");
+
+      if (!link || !date || !time) {
+        messageDiv.textContent = "Please fill all fields.";
+        messageDiv.style.color = "red";
+        return;
+      }
+
+      fetch("/api/trainer/send_link", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+          user_id: selectedUserId,
+          link: link,
+          date: date,
+          time: time
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.msg) {
+          messageDiv.textContent = data.msg;
+          messageDiv.style.color = "green";
+        } else {
+          messageDiv.textContent = data.error || "Failed to send link.";
+          messageDiv.style.color = "red";
+        }
+      })
+      .catch(err => {
+        console.error("Send link error:", err);
+        messageDiv.textContent = "Failed to send link.";
+        messageDiv.style.color = "red";
+      });
+    });
+
+    window.onload = loadBookings;
+  </script>
+</body>
+</html>

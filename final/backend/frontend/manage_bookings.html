@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Manage Bookings | SkillShare</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .sidebar {
+      width: 240px;
+      background-color: #1e293b;
+      color: white;
+      height: 100vh;
+      padding: 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      left: 0;
+      top: 0;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 2rem;
+    }
+
+    .logo-section img {
+      height: 52px;
+      width: 56px;
+    }
+
+    .logo-section span {
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-family: Garamond, serif;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.05rem;
+      margin: 0.6rem 0;
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .sidebar a:hover {
+      background-color: #334155;
+    }
+
+    .sidebar .bottom-link {
+      margin-top: auto;
+    }
+
+    .main-content {
+      margin-left: 240px;
+      padding: 2rem;
+      width: 100%;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2rem;
+      color: #0f172a;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-box {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-box input {
+      padding: 0.6rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    #booking-list {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .booking-card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 1rem 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .btn-danger {
+      background-color: #ef4444;
+      color: white;
+      border: none;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 0.8rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-danger:hover {
+      background-color: #dc2626;
+    }
+
+    @media (max-width: 600px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        position: static;
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 1rem;
+      }
+
+      h2 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo-section">
+      <img src="assets/logo.png" alt="SkillShare Logo">
+      <span>SkillShare</span>
+    </div>
+    <a href="index.html">Home</a>
+    <a href="admin_panel.html">Dashboard</a>
+    <a href="manage_users.html">Manage Users</a>
+    <a href="manage_trainers.html">Manage Trainers</a>
+    <a href="manage_reviews.html">Manage Reviews</a>
+    <a href="manage_bookings.html">Manage Bookings</a>
+    <a href="admin_panel.html" class="bottom-link">Back</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <h2>Manage Bookings</h2>
+
+    <div class="search-box">
+      <input id="bookingSearch" type="text" placeholder="Search bookings..." />
+    </div>
+
+    <div id="booking-list"></div>
+  </div>
+
+  <script>
+    function loadBookings(searchTerm = "") {
+      fetch('/api/admin/bookings?search=' + encodeURIComponent(searchTerm))
+        .then(res => res.json())
+        .then(bookings => {
+          const list = document.getElementById("booking-list");
+          list.innerHTML = "";
+          if (bookings.length === 0) {
+            list.innerHTML = "<p>No bookings found.</p>";
+            return;
+          }
+          bookings.forEach(b => {
+            const card = document.createElement("div");
+            card.className = "booking-card";
+            card.innerHTML = `
+              <strong>Learner:</strong> ${b.learner}<br>
+              <strong>Trainer:</strong> ${b.trainer}<br>
+              <strong>Date:</strong> ${b.date}<br>
+              <strong>Time:</strong> ${b.time}<br>
+              <button class="btn-danger" onclick="deleteBooking('${b.id}')">Delete</button>
+            `;
+            list.appendChild(card);
+          });
+        });
+    }
+
+    function deleteBooking(id) {
+      if (confirm("Delete this booking?")) {
+        fetch(`/api/admin/bookings/${id}`, { method: 'DELETE' })
+          .then(res => res.json())
+          .then(data => {
+            alert(data.msg);
+            loadBookings();
+          });
+      }
+    }
+
+    window.onload = () => loadBookings();
+    document.getElementById("bookingSearch").addEventListener("input", function () {
+      loadBookings(this.value.trim());
+    });
+  </script>
+</body>
+</html>

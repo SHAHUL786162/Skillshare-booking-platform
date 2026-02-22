@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Book a Trainer | SkillShare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to right, #f0f9ff, #dbeafe);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background-color: #1e293b;
+      color: white;
+      padding: 2rem 1rem;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    .sidebar .brand {
+      display: flex;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .sidebar .brand img {
+      width: 52px;
+      height: 56px;
+      margin-right: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .sidebar .brand span {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+      font-size: 1.05rem;
+    }
+
+    .sidebar a:hover {
+      color: #ffffff;
+    }
+
+    /* Main Content */
+    .main-content {
+      margin-left: 220px;
+      padding: 2.5rem;
+      width: calc(100% - 220px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .booking-container {
+      background: #ffffff;
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 500px;
+      animation: fadeIn 0.7s ease-in-out;
+    }
+
+    h2 {
+      text-align: center;
+      color: #1e3a8a;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    label {
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 0.3rem;
+    }
+
+    input, select {
+      padding: 0.8rem;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+      background: #f8fafc;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    .btn {
+      background: linear-gradient(to right, #3b82f6, #2563eb);
+      color: white;
+      font-weight: 600;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .sidebar .brand {
+        margin-bottom: 0;
+      }
+
+      .sidebar a {
+        margin-bottom: 0.6rem;
+        margin-left: 1rem;
+        font-size: 0.95rem;
+      }
+
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 1rem;
+      }
+
+      .booking-container {
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="brand">
+      <img src="assets/logo.png" alt="SkillShare Logo" />
+      <span>SkillShare</span>
+    </div>
+    <br><a href="dashboard.html">Go To Dashboard</a><br>
+    <a href="view_trainers.html">View Trainers</a><br>
+    <a href="booking.html">Book a Trainer</a><br>
+    <a href="booking_history.html">Booking History</a><br>
+    <a href="reviews.html">Leave a Review</a><br>
+    <a href="attend_class.html">Attend Classes</a><br>
+    <a href="dashboard.html">Back</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="booking-container">
+      <form id="booking-form">
+        <h2>Book a Session</h2>
+
+        <div>
+          <label>Trainer Name:</label>
+          <select id="trainer-name" required>
+            <option value="">Loading trainers...</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Date:</label>
+          <input type="date" id="date" required min="">
+        </div>
+
+        <div>
+          <label>Time:</label>
+          <input type="time" id="time" required>
+        </div>
+
+        <button class="btn" type="submit">Confirm</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const token = localStorage.getItem("token");
+      const params = new URLSearchParams(window.location.search);
+      const prefillTrainer = params.get("trainer");
+      const dateInput = document.getElementById("date");
+      dateInput.min = new Date().toISOString().split("T")[0];
+
+      fetch("/api/user/trainers", {
+        headers: { "Authorization": "Bearer " + token }
+      })
+        .then(res => res.json())
+        .then(trainers => {
+          const select = document.getElementById("trainer-name");
+          select.innerHTML = "";
+          trainers.forEach(trainer => {
+            const opt = document.createElement("option");
+            opt.value = trainer.name;
+            opt.textContent = trainer.name;
+            select.appendChild(opt);
+          });
+          if (prefillTrainer) {
+            select.value = prefillTrainer;
+          }
+        })
+        .catch(err => {
+          console.error("Error loading trainers", err);
+          alert("Could not load trainers list");
+        });
+
+      document.getElementById("booking-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const trainerName = document.getElementById("trainer-name").value;
+        const date = document.getElementById("date").value;
+        const time = document.getElementById("time").value;
+
+        fetch("/api/user/book", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+          },
+          body: JSON.stringify({ trainer_name: trainerName, date, time })
+        })
+          .then(res => res.json())
+          .then(data => {
+            alert(data.msg || data.error);
+          })
+          .catch(err => {
+            console.error("Booking error:", err);
+            alert("Failed to book session.");
+          });
+      });
+    });
+  </script>
+</body>
+</html>
